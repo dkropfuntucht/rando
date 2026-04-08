@@ -1,0 +1,10 @@
+lein compile
+mkdir -p target/tmp
+native-image \
+    -cp "$(lein classpath):target/classes" \
+    -H:Name=rando \
+    -H:TempDirectory=target/tmp \
+    -H:+ReportExceptionStackTraces \
+    --features=clj_easy.graal_build_time.InitClojureClasses \
+    --no-fallback \
+    rando.core
